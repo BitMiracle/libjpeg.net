@@ -1,8 +1,8 @@
 ﻿using System.IO;
 
-using NUnit.Framework;
-
 using BitMiracle.LibJpeg.Classic;
+
+using NUnit.Framework;
 
 namespace UnitTests
 {

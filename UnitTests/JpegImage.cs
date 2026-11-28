@@ -1,9 +1,8 @@
-﻿using System.Drawing;
-using System.IO;
-
-using NUnit.Framework;
+﻿using System.IO;
 
 using BitMiracle.LibJpeg;
+
+using NUnit.Framework;
 
 namespace UnitTests
 {
@@ -21,38 +20,6 @@ namespace UnitTests
                     "3D.JPG",
                     "MARBLES.JPG",
                 };
-            }
-        }
-
-        private static string[] BitmapFiles
-        {
-            get
-            {
-                return new string[]
-                {
-                    "duck.bmp",
-                    "particle.bmp",
-                    "pink.png",
-                    "rainbow.bmp"
-                };
-            }
-        }
-
-#if !NETSTANDARD
-        [Test]
-        public void TestCompressionResultsSameAsForCJpeg()
-        {
-            using (JpegImage jpeg = new JpegImage(Tester.MapOpenPath("test24.bmp")))
-            {
-                testJpegOutput(jpeg, "test24.jpg");
-
-                CompressionParameters parameters = new CompressionParameters();
-                parameters.Quality = 25;
-                testJpegOutput(jpeg, parameters, "test24_25.jpg");
-
-                parameters = new CompressionParameters();
-                parameters.SimpleProgressive = true;
-                testJpegOutput(jpeg, parameters, "test24_prog.jpg");
             }
         }
 
@@ -76,18 +43,6 @@ namespace UnitTests
 
                 testBitmapOutput(jpeg, "ammerland.bmp");
             }
-        }
-
-        [Test, TestCaseSource("BitmapFiles")]
-        public void TestJpegImageFromBitmap(string fileName)
-        {
-            string jpegFileName = fileName.Remove(fileName.Length - 4);
-            jpegFileName += ".jpg";
-
-            using (Bitmap bmp = new Bitmap(Tester.MapOpenPath(fileName)))
-                testJpegFromBitmap(bmp, jpegFileName);
-
-            testJpegFromFile(Tester.MapOpenPath(fileName), jpegFileName);
         }
 
         [Test]
@@ -115,7 +70,6 @@ namespace UnitTests
                 }
             }
         }
-#endif
 
         [Test]
         public void TestCreateJpegImageFromPixels()
@@ -164,30 +118,6 @@ namespace UnitTests
             return jpegImage;
         }
 
-#if !NETSTANDARD
-        private static void testJpegFromBitmap(Bitmap bmp, string jpegFileName)
-        {
-            using (JpegImage jpeg = new JpegImage(bmp))
-            {
-                Assert.AreEqual(jpeg.Width, bmp.Width);
-                Assert.AreEqual(jpeg.Height, bmp.Height);
-                Assert.AreEqual(jpeg.ComponentsPerSample, 3);//Number of components in Bitmap
-
-                using (FileStream output = new FileStream(jpegFileName, FileMode.Create))
-                    jpeg.WriteJpeg(output);
-            }
-
-            FileAssert.AreEqual(jpegFileName, Tester.MapExpectedPath(jpegFileName));
-        }
-
-        private static void testJpegFromFile(string fileName, string jpegFileName)
-        {
-            using (JpegImage jpeg = new JpegImage(fileName))
-            {
-                testJpegOutput(jpeg, jpegFileName);
-            }
-        }
-
         private static void testBitmapFromFile(string sourceFileName, string bitmapFileName)
         {
             using (JpegImage jpeg = new JpegImage(sourceFileName))
@@ -195,7 +125,6 @@ namespace UnitTests
                 testBitmapOutput(jpeg, bitmapFileName);
             }
         }
-#endif
 
         private static void testJpegOutput(JpegImage jpeg, string jpegFileName)
         {

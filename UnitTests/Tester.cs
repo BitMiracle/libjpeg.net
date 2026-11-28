@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+
 using NUnit.Framework;
 
 namespace UnitTests
@@ -15,11 +16,7 @@ namespace UnitTests
 
         static Tester()
         {
-#if NETSTANDARD
             string currentDirectoryPath = Directory.GetCurrentDirectory();
-#else
-            string currentDirectoryPath = TestContext.CurrentContext.TestDirectory;
-#endif
             StringBuilder pathToTestcase = new StringBuilder("TestCase\\");
             var dir = new DirectoryInfo(currentDirectoryPath);
             while (dir.Parent != null)
@@ -111,7 +108,7 @@ namespace UnitTests
         public void Run(string[] args, string sourceImage, string targetImage)
         {
             // actions can be static, so lock concurent access to a test code
-            // use a private field to lock upon 
+            // use a private field to lock upon
 
             lock (locked)
             {

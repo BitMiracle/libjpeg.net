@@ -3,18 +3,12 @@ using System.Runtime.InteropServices;
 using System;
 using System.Runtime.CompilerServices;
 
-// General Information about an assembly is controlled through the following 
+// General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-#if NETSTANDARD
-[assembly: AssemblyTitle("BitMiracle.LibJpeg.Portable")]
-[assembly: AssemblyDescription(".NET Standard version of IJG's LibJpeg library made by Bit Miracle")]
-[assembly: AssemblyProduct("BitMiracle.LibJpeg.NetStandard")]
-#else
 [assembly: AssemblyTitle("BitMiracle.LibJpeg.NET")]
 [assembly: AssemblyDescription(".NET version of IJG's LibJpeg library made by Bit Miracle")]
 [assembly: AssemblyProduct("BitMiracle.LibJpeg.NET")]
-#endif
 
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Bit Miracle")]
@@ -22,8 +16,8 @@ using System.Runtime.CompilerServices;
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-// Setting ComVisible to false makes the types in this assembly not visible 
-// to COM components.  If you need to access a type in this assembly from 
+// Setting ComVisible to false makes the types in this assembly not visible
+// to COM components.  If you need to access a type in this assembly from
 // COM, set the ComVisible attribute to true on that type.
 [assembly: ComVisible(false)]
 
@@ -32,4 +26,4 @@ using System.Runtime.CompilerServices;
 
 [assembly: CLSCompliant(true)]
 
-[assembly: InternalsVisibleTo("JpegTran")] 
+[assembly: InternalsVisibleTo("JpegTran")]
