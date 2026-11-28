@@ -12,7 +12,9 @@ namespace BitMiracle.JpegTran
     /// JPEG library.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE1006:Naming Styles")]
+#pragma warning disable CS8981 // The type name only contains lower-cased ascii characters. Such names may become reserved for the language.
     class jtransform
+#pragma warning restore CS8981 // The type name only contains lower-cased ascii characters. Such names may become reserved for the language.
     {
         private static readonly byte JPEG_APP0 = 0xE0; /* APP0 marker code */
 
